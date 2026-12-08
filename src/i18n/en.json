@@ -30,6 +30,7 @@
   "version.notes": "What's new in this version",
   "version.release": "This release on GitHub",
   "version.commit": "Build",
+  "version.maintenance": "Maintenance release: no visible changes.",
   "editor.title": "Card editor",
   "editor.loading": "Loading the card editor…",
   "editor.noscript": "The card editor needs JavaScript.",

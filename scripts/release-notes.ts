@@ -93,7 +93,8 @@ export function renderVersion(changelog: string, version: string, commit: string
   const entry = findEntry(changelog, version);
   if (!entry) throw new Error(`release notes: CHANGELOG.md has no entry for v${version}`);
   const short = commit?.slice(0, 7);
-  const sections = visibleSections(entry)
+  const visible = visibleSections(entry);
+  const sections = visible
     .map((s) => `<h3>${escape(s.name)}</h3><ul>${s.items.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`)
     .join('');
   return [
@@ -106,6 +107,8 @@ export function renderVersion(changelog: string, version: string, commit: string
     ...entry.summary.map((p) => `<p>${inline(p)}</p>`),
     sections,
     '</div>',
+    // Only docs, CI or chores (#93): say so in the page's language instead of an empty panel.
+    visible.length || entry.summary.length ? '' : '<p class="version-maintenance" data-i18n="version.maintenance"></p>',
     `<p class="version-links"><a href="${REPO}/releases/tag/v${escape(version)}" data-i18n="version.release"></a>`,
     short ? ` · <a href="${REPO}/commit/${escape(commit!)}"><span data-i18n="version.commit"></span> <code>${escape(short)}</code></a>` : '',
     '</p>',
