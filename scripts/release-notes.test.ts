@@ -30,6 +30,26 @@ Milestone M6 (CLI): \`npm run kobo -- pdf-vector\` makes a print PDF.
 ### Docs
 - decision [0008](docs/decisions/0008-release-please.md)
 `;
+// A release with only docs, CI and chores, like v0.9.1 (#93).
+const MAINTENANCE = `# Changelog
+
+## [0.9.1](${R}/compare/v0.9.0...v0.9.1) (2026-12-08)
+
+
+### Docs
+
+* **policies:** adopt the library's updated policies ([60557cc](${R}/commit/60557cc)), closes [#89](${R}/issues/89)
+
+
+### CI and tests
+
+* **release:** read the release key from the release environment ([69d17e1](${R}/commit/69d17e1)), closes [#89](${R}/issues/89)
+
+
+### Chores
+
+* **policies:** adopt the library's updated policies and release-kisser standard ([#90](${R}/issues/90)) ([601c92c](${R}/commit/601c92c))
+`;
 
 describe('FR-P9 finding the running version in CHANGELOG.md', () => {
   it('reads a release-please entry', () => {
@@ -88,5 +108,15 @@ describe('FR-P9 NFR-4 the notes become safe HTML', () => {
     expect(html).toContain(`href="${R}/commit/a31aa73cafe"`);
     expect(html).not.toContain('Docs');
     expect(renderVersion(GENERATED, '0.7.0', undefined)).toContain('<span class="v">v0.7.0</span>');
+  });
+
+  it('says a release without visible changes is a maintenance release, outside the English notes (#93)', () => {
+    expect(visibleSections(findEntry(MAINTENANCE, '0.9.1')!)).toEqual([]);
+    const html = renderVersion(MAINTENANCE, '0.9.1', '601c92c');
+    expect(html).toContain('</div><p class="version-maintenance" data-i18n="version.maintenance"></p>');
+    expect(html).not.toContain('<ul>');
+    expect(html).toContain(`href="${R}/releases/tag/v0.9.1"`);
+    expect(renderVersion(GENERATED, '0.7.0', undefined)).not.toContain('version-maintenance');
+    expect(renderVersion(GENERATED, '0.6.0', undefined)).not.toContain('version-maintenance');
   });
 });

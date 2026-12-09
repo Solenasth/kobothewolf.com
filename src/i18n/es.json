@@ -30,6 +30,7 @@
   "version.notes": "Novedades de esta versión",
   "version.release": "Esta versión en GitHub",
   "version.commit": "Compilación",
+  "version.maintenance": "Versión de mantenimiento: sin cambios visibles.",
   "editor.title": "Editor de tarjetas",
   "editor.loading": "Cargando el editor de tarjetas…",
   "editor.noscript": "El editor de tarjetas necesita JavaScript.",
