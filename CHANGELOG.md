@@ -2,6 +2,33 @@
 
 All notable changes, grouped by conventional-commit type, one section per release. From v0.7.0, release-please writes the entries, one line per conventional commit ([decision 0008](docs/decisions/0008-release-please.md)). Up to v0.6.0 they were written by hand, one line per merged PR.
 
+## [0.9.1](https://github.com/Solenasth/kobothewolf.com/compare/v0.9.0...v0.9.1) (2026-12-09)
+
+
+### Fixes
+
+* **deps:** update dompurify to 3.5.1 for GHSA-qm7q-q8h9-jg8q ([2f28830](https://github.com/Solenasth/kobothewolf.com/commit/2f288308f3bf5dab99f0879a68bc1d667287ccc6)), closes [#92](https://github.com/Solenasth/kobothewolf.com/issues/92)
+* **deps:** update dompurify to 3.5.1 for GHSA-qm7q-q8h9-jg8q ([#94](https://github.com/Solenasth/kobothewolf.com/issues/94)) ([a58d496](https://github.com/Solenasth/kobothewolf.com/commit/a58d496859d78df5aa0565a53305573e4b90354b))
+* **page:** say when a release has no visible changes ([137ddef](https://github.com/Solenasth/kobothewolf.com/commit/137ddefdcb1a1beae8b9c5c42e8da2c938d10ee0)), closes [#93](https://github.com/Solenasth/kobothewolf.com/issues/93)
+* **page:** say when a release has no visible changes ([#95](https://github.com/Solenasth/kobothewolf.com/issues/95)) ([50bbfed](https://github.com/Solenasth/kobothewolf.com/commit/50bbfedfa8694092fef12596532a43a3370528d6))
+
+
+### Docs
+
+* **design:** maintenance releases in the release notes (rev. 38) ([6185c8e](https://github.com/Solenasth/kobothewolf.com/commit/6185c8e1be7fb76255221c65c5ee2ce36b18e43e)), closes [#93](https://github.com/Solenasth/kobothewolf.com/issues/93)
+* **design:** move the release key to an environment (rev. 37) ([bb3b022](https://github.com/Solenasth/kobothewolf.com/commit/bb3b022d040309c7ae8edc473410f4a6a4413d4f)), closes [#89](https://github.com/Solenasth/kobothewolf.com/issues/89)
+* **policies:** adopt the library's updated policies ([60557cc](https://github.com/Solenasth/kobothewolf.com/commit/60557cc5ea5ae78057f80cd60e3546e906494ee2)), closes [#89](https://github.com/Solenasth/kobothewolf.com/issues/89)
+
+
+### CI and tests
+
+* **release:** read the release key from the release environment ([69d17e1](https://github.com/Solenasth/kobothewolf.com/commit/69d17e170c76161aefa441cf839bfd4218bfb220)), closes [#89](https://github.com/Solenasth/kobothewolf.com/issues/89)
+
+
+### Chores
+
+* **policies:** adopt the library's updated policies and release-kisser standard ([#90](https://github.com/Solenasth/kobothewolf.com/issues/90)) ([601c92c](https://github.com/Solenasth/kobothewolf.com/commit/601c92c353f1d49b0888733e66e6d7c01ba8a62a))
+
 ## [0.9.0](https://github.com/Solenasth/kobothewolf.com/compare/v0.8.0...v0.9.0) (2026-11-07)
 
 
