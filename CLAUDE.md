@@ -1,6 +1,6 @@
 # kobothewolf.com: profile + KOBO.EXE card editor
 
-A static single page on GitHub Pages at https://kobothewolf.com: a provisional profile on top and the boykisser variant editor below, in Spanish and English. It's a public freelance showcase, and the repo and its history are part of what's shown.
+A static site on GitHub Pages at https://kobothewolf.com, in Spanish and English: a landing page (provisional profile and a projects section) and the boykisser variant editor at `/projects/editor/` (decision 0009). It's a public freelance showcase, and the repo and its history are part of what's shown.
 
 - Requirements: `docs/REQUIREMENTS.md`. Design: `docs/DESIGN.md`. Decisions: `docs/decisions/`. Redacted inputs: `docs/origin/`.
 - Machine-specific and private notes live in `CLAUDE.local.md` (ignored). Never copy their contents into tracked files.

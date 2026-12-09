@@ -38,14 +38,15 @@ export function initLanguage(): Lang {
 }
 
 /**
- * Switches language without a reload (FR-I2): updates `<html lang>`, the title
- * and the description (FR-I4), then notifies subscribers. Editor state lives
- * elsewhere and is untouched.
+ * Switches language without a reload (FR-I2): updates `<html lang>` (FR-I4),
+ * then notifies subscribers. Each page's title and description carry their own
+ * `data-i18n` keys, which the static pass re-applies (DESIGN §4). Editor state
+ * lives elsewhere and is untouched.
  */
 export function setLanguage(lang: Lang, { remember = true }: { remember?: boolean } = {}) {
   current = lang;
   translate = createTranslator<MessageKey>(catalogs, lang, warnMissing);
-  applyToDocument(document, lang, t);
+  applyToDocument(document, lang);
   if (remember) {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
@@ -61,8 +62,6 @@ export function onLanguageChange(listener: (lang: Lang) => void): () => void {
   return () => listeners.delete(listener);
 }
 
-export function applyToDocument(doc: Document, lang: Lang, tr: Translate) {
+export function applyToDocument(doc: Document, lang: Lang) {
   doc.documentElement.lang = lang;
-  doc.title = tr('meta.title');
-  doc.querySelector('meta[name="description"]')?.setAttribute('content', tr('meta.description'));
 }

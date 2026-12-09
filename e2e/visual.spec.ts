@@ -40,7 +40,7 @@ const redecode = (face: Element) =>
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 1400 });
-  await page.goto('/?lang=en&test#editor');
+  await page.goto('/projects/editor/?lang=en&test');
   await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
   await page.getByLabel('Show the cut guides (never exported)').uncheck();
 });

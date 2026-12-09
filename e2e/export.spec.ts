@@ -13,7 +13,7 @@ async function open(page: Page, lang: 'en' | 'es' = 'en') {
     if (msg.type() === 'error' || msg.type() === 'warning') problems.push(`${msg.type()}: ${msg.text()}`);
   });
   page.on('pageerror', (err) => problems.push(err.message));
-  await page.goto(`/?lang=${lang}&test#editor`);
+  await page.goto(`/projects/editor/?lang=${lang}&test`);
   await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
 }
 
@@ -204,14 +204,14 @@ test('FR-E14 the PDF name joins two variants and follows the language', async ({
 
 test('FR-E15 if the PDF code is blocked, only the PDF button stays disabled', async ({ page }) => {
   await page.route(/\/assets\/pdf-[\w-]+\.js$/, (route) => route.abort());
-  await page.goto('/?lang=en#editor');
+  await page.goto('/projects/editor/?lang=en');
   await expect(page.locator('#editor [role="status"]')).toHaveText("Export isn't available: its code didn't load. Reload the page to try again.");
   await expect(page.locator('#ed-png-frente')).toBeEnabled();
   await expect(page.locator('#ed-pdf')).toBeDisabled();
 });
 
 test('NFR-2 the page, the editor and the export code transfer under 3 MB', async ({ page }) => {
-  await page.goto('/?lang=en#editor');
+  await page.goto('/projects/editor/?lang=en');
   await expect(page.locator('#ed-pdf')).toBeEnabled();
   await page.waitForLoadState('networkidle');
   // Response bodies as sent (encodedBodySize), from the page's own resource timing.
@@ -228,7 +228,7 @@ test('NFR-2 the page, the editor and the export code transfer under 3 MB', async
 
 test('FR-E15 if the export code is blocked, the buttons stay disabled and say why', async ({ page }) => {
   await page.route(/\/assets\/export-[\w-]+\.js$/, (route) => route.abort());
-  await page.goto('/?lang=en#editor');
+  await page.goto('/projects/editor/?lang=en');
   await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
   await expect(page.locator('#editor [role="status"]')).toHaveText("Export isn't available: its code didn't load. Reload the page to try again.");
   await expect(page.locator('#ed-png-frente')).toBeDisabled();

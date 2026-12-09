@@ -121,7 +121,7 @@ export default defineConfig({
     // few seconds after load (seen in #66 and #61).
     modulePreload: { resolveDependencies: (_file, deps) => deps.filter((dep) => !/(^|\/)main-[\w-]+\.js$/.test(dep)) },
     rolldownOptions: {
-      input: { main: 'index.html', notFound: '404.html', how: 'how-it-works.html' },
+      input: { main: 'index.html', notFound: '404.html', how: 'how-it-works.html', editor: 'projects/editor/index.html' },
     },
   },
   test: {

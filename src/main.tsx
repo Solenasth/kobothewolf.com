@@ -6,6 +6,12 @@ import { setUpExplainer } from './page/explainer';
 import { setUpThemes } from './page/theme';
 import themes from './theme/generated/themes.json';
 
+// Old links to the editor (/#editor, from before it had its own page) open that
+// page in the same language (FR-P14, DESIGN §6). Pages can't redirect on the server.
+if (location.hash === '#editor' && /^\/(index\.html)?$/.test(location.pathname)) {
+  location.replace(`/projects/editor/${location.search}`);
+}
+
 function markCurrent() {
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-lang]')) {
     link.setAttribute('aria-current', String(link.dataset['lang'] === getLanguage()));

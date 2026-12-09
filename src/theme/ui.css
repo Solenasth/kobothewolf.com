@@ -36,7 +36,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ui-focus); outl
 .skip { position: absolute; left: 8px; top: -48px; background: var(--blanco); padding: 6px 12px; border: 2.5px solid var(--tinta); border-radius: 12px; }
 .skip:focus { top: 8px; }
 
-/* Header: name, language switch, jump to the editor */
+/* Header: language switch, theme, and a link to the editor or back home */
 .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 .lang { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; font: 13px Silk, monospace; letter-spacing: .6px; }
 .lang a { display: inline-block; padding: 5px 12px; border: 2.5px solid var(--ui-line); border-radius: 999px; background: var(--blanco); text-decoration: none; }
@@ -127,9 +127,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ui-focus); outl
 .btn.alt { background: var(--blanco); }
 .status { min-height: 1.4em; margin: 10px 0 0; color: var(--ui-muted); font-size: 15px; }
 
-/* Editor section (placeholder until M4) */
-.editor { border-top: 2px dashed var(--ui-line); padding-top: 24px; }
-.editor > h2 { margin: 0 0 8px; font: 400 28px Burbuja, system-ui, sans-serif; }
+/* Editor section, on its own page (FR-P14) */
+.editor > h1 { margin: 0 0 8px; font: 400 clamp(28px, 5vw, 40px)/1.1 Burbuja, system-ui, sans-serif; color: var(--tinta); }
 #editor-root > p { margin: 0; color: var(--ui-muted); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -146,3 +145,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ui-focus); outl
 .how .toc li { margin: 2px 0; }
 .how .sources { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 0; list-style: none; }
 .how .sources code { font: 13px/1.4 Code, monospace; overflow-wrap: anywhere; }
+
+/* Projects on the landing page (FR-P13, DESIGN §6): each card is one link. */
+.projects { margin: 0; }
+.project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.project {
+  display: grid; gap: 4px; height: 100%; padding: 10px 10px 14px; text-decoration: none;
+  background: var(--crema); border: 2.5px solid var(--tinta); border-radius: 16px; box-shadow: 3px 4px 0 0 var(--rosa);
+}
+.project:hover { background: var(--algodon); }
+.project img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 2px solid var(--ui-line); background: var(--ui-bg); }
+.project-name { margin-top: 6px; font: 400 20px/1.2 Burbuja, system-ui, sans-serif; color: var(--tinta); }
+.project-text { color: var(--ui-muted); font-size: 15px; }
+
+/* The editor's own page (FR-P14). */
+.editor-lead { margin: 0 0 16px; color: var(--ui-muted); max-width: 62ch; }
