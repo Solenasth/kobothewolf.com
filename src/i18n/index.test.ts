@@ -20,7 +20,7 @@ describe('FR-I2 FR-I4 setLanguage', () => {
     });
   });
 
-  it('updates lang, title and description, remembers the choice and notifies', async () => {
+  it("updates lang, leaves the page's own title and description, remembers the choice and notifies", async () => {
     const i18n = await import('./index');
     const seen: string[] = [];
     i18n.onLanguageChange((lang) => seen.push(lang));
@@ -28,7 +28,9 @@ describe('FR-I2 FR-I4 setLanguage', () => {
     i18n.setLanguage('es');
 
     expect(doc.documentElement.lang).toBe('es');
-    expect(doc.meta.content).toContain('trabajo freelance');
+    // Each page's title and description have their own keys, re-applied by the static pass (#96).
+    expect(doc.title).toBe('');
+    expect(doc.meta.content).toBe('');
     expect(i18n.t('lang.label')).toBe('Idioma');
     expect(storage.get('kobo-lang')).toBe('es');
     expect(seen).toEqual(['es']);

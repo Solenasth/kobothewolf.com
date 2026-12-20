@@ -1,6 +1,6 @@
 # 0004: One bilingual page, profile above the editor, in the editor's style
 
-**Date:** 2026-10-25 · **Status:** Accepted
+**Date:** 2026-10-25 · **Status:** Superseded by [0009](0009-landing-and-projects.md) (#96)
 
 ## Context
 The first plan had a separate landing page at `/` and the editor at `/editor/`. Kobo wants one page for now:
