@@ -2,6 +2,14 @@
 
 All notable changes, grouped by conventional-commit type, one section per release. From v0.7.0, release-please writes the entries, one line per conventional commit ([decision 0008](docs/decisions/0008-release-please.md)). Up to v0.6.0 they were written by hand, one line per merged PR.
 
+## [0.9.2](https://github.com/Solenasth/kobothewolf.com/compare/v0.9.1...v0.9.2) (2026-12-20)
+
+
+### Fixes
+
+* **deps:** update vite to 8.3.8 for GHSA-p4f5-76q4-ffq7 ([67b9f06](https://github.com/Solenasth/kobothewolf.com/commit/67b9f06856889e71b6a06077db3536a28f83749e)), closes [#98](https://github.com/Solenasth/kobothewolf.com/issues/98)
+* **deps:** update vite to 8.3.8 for GHSA-p4f5-76q4-ffq7 ([#99](https://github.com/Solenasth/kobothewolf.com/issues/99)) ([e1f3dd5](https://github.com/Solenasth/kobothewolf.com/commit/e1f3dd546c1b1b867e3ea82964129cea14089f05))
+
 ## [0.9.1](https://github.com/Solenasth/kobothewolf.com/compare/v0.9.0...v0.9.1) (2026-12-09)
 
 
