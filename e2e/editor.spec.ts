@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 let problems: string[];
 
-async function open(page: Page, url = '/?lang=en#editor') {
+async function open(page: Page, url = '/projects/editor/?lang=en') {
   problems = [];
   page.on('console', (msg) => {
     if (msg.type() === 'error' || msg.type() === 'warning') problems.push(`${msg.type()}: ${msg.text()}`);
@@ -31,7 +31,7 @@ test('NFR-2 the editor code loads after the page and its largest paint', async (
       // No LCP API in this browser: the load-event check below still applies.
     }
   });
-  await open(page, '/?lang=en');
+  await open(page, '/projects/editor/?lang=en');
   const timing = await page.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
     const editor = performance.getEntriesByType('resource').filter((r) => /\/assets\/editor-[\w-]+\.js$/.test(r.name));
@@ -39,7 +39,7 @@ test('NFR-2 the editor code loads after the page and its largest paint', async (
   });
   expect(timing.editor).toHaveLength(1);
   expect(timing.editor[0]!).toBeGreaterThanOrEqual(timing.load);
-  // The profile's first largest paint comes before the editor is fetched. (A later
+  // The page's first largest paint comes before the editor is fetched. (A later
   // entry can follow a web-font swap; it isn't caused by the editor.) Firefox gives
   // both times in whole milliseconds, so the two can tie (#18).
   if (timing.lcp.length) expect(timing.editor[0]!).toBeGreaterThanOrEqual(timing.lcp[0]!);
@@ -142,7 +142,7 @@ test('FR-E21 a saved card that cannot be read is announced, and the editor start
 for (const lang of ['en', 'es'] as const) {
   test(`NFR-7 no horizontal scroll at 360 px with the editor (${lang})`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
-    await open(page, `/?lang=${lang}#editor`);
+    await open(page, `/projects/editor/?lang=${lang}`);
     for (const name of lang === 'en' ? ['License', 'Programming socks'] : ['Licencia', 'Programming socks']) {
       await tab(page, name).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
@@ -168,6 +168,6 @@ test('FR-I2 switching language relabels the editor and keeps its state', async (
 test('DESIGN §5.6 the test hook exists only with ?test', async ({ page }) => {
   await open(page);
   expect(await page.evaluate(() => 'kobo' in window || '__kobo' in window)).toBe(false);
-  await open(page, '/?lang=en&test#editor');
+  await open(page, '/projects/editor/?lang=en&test');
   expect(await page.evaluate(() => typeof (window as unknown as { __kobo?: { ready: unknown } }).__kobo?.ready)).toBe('function');
 });

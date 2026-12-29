@@ -37,20 +37,22 @@ test.describe('FR-I3 browser language', () => {
   });
 });
 
-test('T-SEC-5 an injected ?lang= is ignored and never reflected', async ({ page }) => {
-  const payload = '<img src=x onerror=alert(1)>';
-  let dialog = false;
-  page.on('dialog', async (d) => {
-    dialog = true;
-    await d.dismiss();
+for (const path of ['/', '/projects/editor/']) {
+  test(`T-SEC-5 an injected ?lang= is ignored and never reflected (${path})`, async ({ page }) => {
+    const payload = '<img src=x onerror=alert(1)>';
+    let dialog = false;
+    page.on('dialog', async (d) => {
+      dialog = true;
+      await d.dismiss();
+    });
+
+    await page.goto(`${path}?lang=${encodeURIComponent(payload)}`);
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    if (path !== '/') await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
+    expect(await page.content()).not.toContain('onerror');
+    // The editor's faces and the project cards have images of their own; nothing else on the page may.
+    expect(await page.locator('img').evaluateAll((imgs) => imgs.filter((img) => !img.closest('[data-cara], .project')).length)).toBe(0);
+    expect(dialog).toBe(false);
   });
-
-  await page.goto(`/?lang=${encodeURIComponent(payload)}`);
-
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  expect(await page.content()).not.toContain('onerror');
-  // The editor's faces have images of their own; nothing else on the page may.
-  await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
-  expect(await page.locator('img').evaluateAll((imgs) => imgs.filter((img) => !img.closest('[data-cara]')).length)).toBe(0);
-  expect(dialog).toBe(false);
-});
+}

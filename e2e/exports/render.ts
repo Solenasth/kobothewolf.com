@@ -70,7 +70,7 @@ test('render every variant for check-exports', async ({ page, browserName }) => 
   page.on('pageerror', (err) => problems.push(err.message));
   const dir = `exports/${browserName}`;
   mkdirSync(dir, { recursive: true });
-  await page.goto('/?lang=en&test#editor');
+  await page.goto('/projects/editor/?lang=en&test');
   await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
 
   const index: ExportIndex = { engine: browserName, faces: [], pdfs: [] };

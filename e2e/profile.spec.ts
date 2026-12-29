@@ -30,7 +30,8 @@ test.describe('FR-P6 without JavaScript', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kobo The Wolf');
     await expect(page.getByText('13+ years of experience.')).toBeVisible();
     await expect(page.getByRole('link', { name: /contact@kobothewolf\.com/ })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Make your card ↓' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Make your card →' })).toHaveAttribute('href', '/projects/editor/');
+    await expect(page.getByRole('link', { name: /KOBO\.EXE card editor/ })).toHaveAttribute('href', '/projects/editor/');
     await expect(page.getByRole('link', { name: 'Source on GitHub' })).toBeVisible();
   });
 });
@@ -67,15 +68,18 @@ test('FR-I2 the switch changes language in place and is remembered', async ({ pa
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByRole('tablist', { name: 'Variante' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Proyectos' })).toBeVisible();
 });
 
-test('FR-P2 "Make your card" jumps to the editor', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Make your card ↓' }).click();
-  await expect(page).toHaveURL(/#editor$/);
-  await expect(page.locator('#editor')).toBeInViewport();
-});
+for (const [lang, name] of [['en', 'Make your card →'], ['es', 'Haz tu tarjeta →']] as const) {
+  test(`FR-P2 ${lang}: "Make your card" opens the editor's page in the same language`, async ({ page }) => {
+    await page.goto(`/?lang=${lang}`);
+    await page.getByRole('link', { name }).click();
+    await expect(page).toHaveURL(new RegExp(`/projects/editor/\\?lang=${lang}$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
+  });
+}
 
 test('FR-P4 the 404 page links home in both languages', async ({ page }) => {
   await page.goto('/404.html');

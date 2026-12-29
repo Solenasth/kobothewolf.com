@@ -21,7 +21,7 @@ async function tabTo(page: Page, key: string, selector: string) {
 }
 
 async function open(page: Page, lang: 'en' | 'es') {
-  await page.goto(`/?lang=${lang}`);
+  await page.goto(`/projects/editor/?lang=${lang}`);
   await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
   await expect(page.locator('#ed-png-frente')).toBeEnabled();
 }

@@ -33,7 +33,7 @@
           </ul>
         </nav>
         <!-- kobo:temas -->
-        <a class="btn" href="#editor" data-i18n="nav.makeCard"></a>
+        <a class="btn" href="/projects/editor/" data-keep-lang data-i18n="nav.makeCard"></a>
       </header>
 
       <main id="main">
@@ -41,6 +41,20 @@
           <h1 id="name">Kobo The Wolf</h1>
           <p class="pitch" data-i18n="profile.pitch"></p>
           <p class="experience" data-i18n="profile.experience"></p>
+
+          <section class="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title" class="label" data-i18n="projects.title"></h2>
+            <ul class="project-list">
+              <li>
+                <a class="project" href="/projects/editor/" data-keep-lang>
+                  <img src="/projects/editor.png" alt="" width="360" height="225" loading="lazy" />
+                  <span class="project-name" data-i18n="projects.editor.title"></span>
+                  <span class="project-text" data-i18n="projects.editor.text"></span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
           <h2 class="label" data-i18n="profile.contact"></h2>
           <ul class="contact">
             <li><a href="https://t.me/KoboTheWolf" rel="me noopener"><span class="k">Telegram</span> <span class="v">@KoboTheWolf</span></a></li>
@@ -102,14 +116,6 @@
             </div>
           </details>
           <!-- kobo:version -->
-        </section>
-
-        <section id="editor" class="editor" aria-labelledby="editor-title">
-          <h2 id="editor-title" data-i18n="editor.title"></h2>
-          <div id="editor-root">
-            <p data-i18n="editor.loading" hidden></p>
-            <noscript><p data-i18n="editor.noscript"></p></noscript>
-          </div>
         </section>
       </main>
     </div>

@@ -1,6 +1,6 @@
 # Design: kobothewolf.com (profile + KOBO.EXE card editor)
 
-**Status:** Approved 2026-12-08 (rev. 38: §6 maintenance releases in the notes, #93; rev. 37: §12 release key in an environment, policies from the library, #89; rev. 36: §5.6, §10 accessibility pass, #21; rev. 35: §3.4 side-by-side QR layout, #83; rev. 34: §6 page themes, #61; rev. 33: §6 version label and release notes, #60; rev. 32: §3.4, §3.5, §5.6, §9 QR layouts, #74; rev. 31: §6 language carried between pages, #79; rev. 30: §3.2, §3.3, §3.5, §5.1, §5.6, §7, §10 text size per section, #73; rev. 29: §6 "How it works" page, #66; rev. 28: §5.4, §10 larger code-cat text, #75; rev. 27: §6 "OwO wats dis?!" explainer, #65; rev. 26: §6, §7 Open Graph image, build line, README images, #22; rev. 25: §12 release PR text and branch name, #68; rev. 24: §12 releases with release-please, #48; rev. 23: §9, §10 vector PDF, #20; rev. 22: §9, §10, §11 check-exports and the export CI jobs, #19; rev. 21: §5.5 print PDF, #18; rev. 20: §5.5 PNG export, #17; rev. 19: §5.2, §5.3, §5.6 art, color and range controls, #16; rev. 18: §5.6 text and piece controls, #15; rev. 17: §2, §3.3, §5.2, §5.6, §7, §10 editor shell and preview, #14; rev. 16: §2, §3.4, §5.4, §7, §10 code-cat mount step, #13; rev. 15: §2, §3.4, §4, §7, §10 variants as data, #12; rev. 14: §5.1 CSS scoping, §10, §11, #11; rev. 13: §2, §7 assets and credits, #10; rev. 12: §5.5 pHYs, #9; rev. 11: §5.3 sticker tolerance and Worker, #8; rev. 10: §5.2, #7; rev. 9: §3.2, §7, #6; rev. 8: §3.3, §7, §11, #5; rev. 7: §6.1, #30; rev. 6: §6, #4; rev. 5: §10, #26; rev. 4: §12, #24)
+**Status:** Approved 2026-12-09 (rev. 39: §1, §2, §4, §5.6, §6, §8, §10, §14 landing page and projects, #96; rev. 38: §6 maintenance releases in the notes, #93; rev. 37: §12 release key in an environment, policies from the library, #89; rev. 36: §5.6, §10 accessibility pass, #21; rev. 35: §3.4 side-by-side QR layout, #83; rev. 34: §6 page themes, #61; rev. 33: §6 version label and release notes, #60; rev. 32: §3.4, §3.5, §5.6, §9 QR layouts, #74; rev. 31: §6 language carried between pages, #79; rev. 30: §3.2, §3.3, §3.5, §5.1, §5.6, §7, §10 text size per section, #73; rev. 29: §6 "How it works" page, #66; rev. 28: §5.4, §10 larger code-cat text, #75; rev. 27: §6 "OwO wats dis?!" explainer, #65; rev. 26: §6, §7 Open Graph image, build line, README images, #22; rev. 25: §12 release PR text and branch name, #68; rev. 24: §12 releases with release-please, #48; rev. 23: §9, §10 vector PDF, #20; rev. 22: §9, §10, §11 check-exports and the export CI jobs, #19; rev. 21: §5.5 print PDF, #18; rev. 20: §5.5 PNG export, #17; rev. 19: §5.2, §5.3, §5.6 art, color and range controls, #16; rev. 18: §5.6 text and piece controls, #15; rev. 17: §2, §3.3, §5.2, §5.6, §7, §10 editor shell and preview, #14; rev. 16: §2, §3.4, §5.4, §7, §10 code-cat mount step, #13; rev. 15: §2, §3.4, §4, §7, §10 variants as data, #12; rev. 14: §5.1 CSS scoping, §10, §11, #11; rev. 13: §2, §7 assets and credits, #10; rev. 12: §5.5 pHYs, #9; rev. 11: §5.3 sticker tolerance and Worker, #8; rev. 10: §5.2, #7; rev. 9: §3.2, §7, #6; rev. 8: §3.3, §7, §11, #5; rev. 7: §6.1, #30; rev. 6: §6, #4; rev. 5: §10, #26; rev. 4: §12, #24)
 **Implements:** [REQUIREMENTS.md](REQUIREMENTS.md). Section headers list the requirement IDs they cover.
 **Base:** EV (the editor app spec, see `docs/origin/`) is adopted unless a section says otherwise, and every deviation gives a reason.
 
@@ -10,7 +10,8 @@
 ```
                      GitHub repo  kobothewolf.com (public)
   ┌───────────────────────────────────────────────────────────────┐
-  │ index.html ── static profile (EN) + #editor mount + CSP       │
+  │ index.html ── landing: static profile + projects (EN) + CSP   │
+  │ projects/editor/index.html ── #editor mount + CSP             │
   │ src/app     Preact: LangSwitch, Profile, Editor (lazy)        │
   │ src/i18n    catalogs en/es + t() + language store             │
   │ src/core    framework-free logic ◄──────── cli/ (Node)        │
@@ -21,17 +22,19 @@
                   ▼
         GitHub Pages ── https://kobothewolf.com/   (+ 404.html)
 ```
-- **One npm package and one Vite page**, plus `404.html`. The editor and CLI share `src/core` through plain imports. Workspaces would add tooling without adding isolation at this size. `[NFR-10]`
+- **One npm package and one Vite build** with several pages: the landing page, the editor page (`/projects/editor/`), "How it works" and `404.html` (§6, decision 0009). The editor and CLI share `src/core` through plain imports. Workspaces would add tooling without adding isolation at this size. `[NFR-10]`
 - **Preact** for the profile and editor panel. Card faces stay plain HTML and CSS (EV §6.1). Preact is about 4 KB and has no dependencies.
-- **Load order** `[NFR-2, FR-P6]`:
-  1. `index.html` ships the profile and contact as static HTML in English, so they work without JavaScript.
-  2. A small entry script hydrates the profile and the language switch.
-  3. The editor bundle (html-to-image, jsPDF, faces) loads with a dynamic `import()` once the profile has rendered.
+- **Load order** `[NFR-2, FR-P6, FR-P14]`:
+  1. Every page ships its text as static HTML in English, so the profile, contact and projects work without JavaScript.
+  2. A small entry script (`src/main.tsx`, shared by every page) hydrates the language switch and whatever else the page has.
+  3. Only on the editor page, the editor bundle (html-to-image, jsPDF, faces) loads with a dynamic `import()` once the page has rendered. The landing page has no `#editor-root`, so it never requests it.
 
 ## 2. Repository layout
 ```
 /
-├── index.html  404.html  public/ (favicon, og-image, robots.txt)
+├── index.html  how-it-works.html  404.html
+├── projects/editor/index.html  the editor's page (§6)
+├── public/                      favicon, og-image, projects/ (project card images)
 ├── src/
 │   ├── main.tsx                 hydrate profile, lazy-load editor
 │   ├── editor/                  the lazy editor chunk: Editor, Tabs, Panel, Stage (ExportBar with #17)
@@ -149,7 +152,8 @@ Documents store keys, never labels, so they're language-independent.
 - **Language store:**
   - Resolution order is `?lang=` → `localStorage['kobo-lang']` → `navigator.languages` (`es*` → `es`) → `en`.
   - Switching updates `<html lang>`, `document.title` and the meta description, then re-renders. Editor state is untouched (FR-I2).
-- **Static HTML** ships English. When the resolved language is Spanish, the profile is swapped at hydration. Below the fold there is no visible flash, because the editor isn't rendered yet.
+- **Static HTML** ships English. When the resolved language is Spanish, the page's static text is swapped at hydration, before the editor renders on its page.
+- **Per-page title and description:** each page names its own keys in `<title data-i18n>` and `<meta name="description" data-i18n-content>`. A language switch re-applies them, so `setLanguage` no longer writes `meta.title` and `meta.description` itself (today the static pass overrides it on "How it works"; with more pages, one source is clearer).
 - **Formatting:** dimensions and numbers go through `Intl.NumberFormat` (`96 × 56 mm` / `96 × 56 mm`).
 - **Export file names** come from catalog keys: `export.front` → `front` / `frente`, `export.print` → `print` / `imprenta`.
 - **Card face text** stays as authored (FR-I6). Labels around it are translated.
@@ -239,7 +243,7 @@ PDF: front PNG, back PNG ─► jsPDF {unit:'mm', format:[96,56], landscape, com
 - **Library versions change.** `npm audit` on 2026-10-25 reported the inputs' pinned **jsPDF 2.5.1: 1 critical, 1 high** (via dompurify). The plan moves to **jsPDF 4.2.1** and **html-to-image 1.11.13**, which audit clean together with Preact 11.0.2. M5 re-verifies output against the export checks (page size 272.13 × 158.74 pt, 300 ppi, QR decode). Recorded in [`0007-export-library-versions.md`](decisions/0007-export-library-versions.md).
 
 ### 5.6 Editor UI `[FR-E1–E4, FR-E10, FR-E21, NFR-2, NFR-6, NFR-7]`
-- **Loading (NFR-2):** `src/main.tsx` imports `src/editor/` with `import()` after the page's `load` event, when the browser is idle. The editor chunk carries the face CSS, so the profile's first render never waits on it. Until it loads, `#editor` shows a short loading line, and a `<noscript>` line says the editor needs JavaScript.
+- **Loading (NFR-2):** on the editor page (`/projects/editor/`), `src/main.tsx` imports `src/editor/` with `import()` after the page's `load` event, when the browser is idle. The editor chunk carries the face CSS, so the page's first render never waits on it. Until it loads, `#editor` shows a short loading line, and a `<noscript>` line says the editor needs JavaScript.
 - **Layout as in P8:** a row of variant tabs, then the panel and the stage. At 900 px and wider the stage is sticky; on narrow screens the two stack. Each face sits in a viewer whose scale (`--k` = viewer width ÷ 960) comes from a `ResizeObserver`.
 - **Faces (FR-E1, FR-E2):** every face of the style is parsed once per session and kept, with its bound marks. The two viewers show the selected front and back, and switching moves the face elements, so a face keeps its state and its drawn canvas. A face's `montar` runs the first time it's shown; `ready()` resolves when both shown faces have their images, fonts and `montar` done (export waits on it, #17).
 - **Choosing faces:** front and back `<select>`s list every face of the style, labeled from the style catalog. The variant tabs follow the ARIA tabs pattern: one tab stop with arrow keys, Home and End, and a tab shows as selected only when both faces are its variant. A style `<select>` appears only when more than one style exists.
@@ -263,12 +267,28 @@ PDF: front PNG, back PNG ─► jsPDF {unit:'mm', format:[96,56], landscape, com
 - Native controls. Labels are app catalog keys (`editor.*`) and style catalog keys (§4), so a language switch relabels the editor without touching its state.
 - **Test hook:** P8's `window.__bk` becomes `window.__kobo`: the store, `ready()`, the face elements and their bound marks. It exists only in builds made with `VITE_TEST_HOOK=1` and only when the URL has `?test`. The E2E web server builds with the flag; the deploy build doesn't, and CI checks that `dist/` has no trace of it.
 
-## 6. Page and profile `[FR-P1–P7]`
-- **Order:**
-  1. Header: name, the ES/EN switch and the "Make your card ↓" link.
-  2. Profile: pitch, a general experience summary and Telegram contact.
-  3. "How this was built" with a repo link.
-  4. `#editor`.
+## 6. Pages and profile `[FR-P1–P14]`
+- **Pages and URLs (decision 0009):**
+
+  | URL | File | Has |
+  |---|---|---|
+  | `/` | `index.html` | landing: profile, projects, contact form, "How this was built", OwO explainer, version notes |
+  | `/projects/editor/` | `projects/editor/index.html` | the card editor |
+  | `/how-it-works.html` | `how-it-works.html` | the explainer page (FR-P12) |
+  | any other path | `404.html` | both languages, a link home |
+
+  Each page is a Vite entry (`rolldownOptions.input`), gets the same build-time text fill, theme script and CSP, and loads `src/main.tsx`. `/projects/` is reserved for projects and has no index page: it shows the 404 page. GitHub Pages serves `projects/editor/index.html` at `/projects/editor/`, and redirects `/projects/editor` to it.
+- **Landing order:**
+  1. Header: the ES/EN switch, the theme select and the "Make your card →" button, which links to `/projects/editor/` (FR-P2).
+  2. Profile: name, pitch and a general experience summary.
+  3. Projects (FR-P13).
+  4. Contact, then the inquiry form.
+  5. "How this was built", the OwO explainer and the version notes.
+- **Projects section (FR-P13):** a `<section>` with a heading and a list of cards, static HTML in `index.html` with `data-i18n` text like the profile. Each card is one link (to the project's page, `data-keep-lang`) holding its image, name and one-line description, so the whole card is one tab stop with a clear accessible name. The image is decorative next to the name (`alt=""`), has a fixed `width` and `height` so nothing shifts as it loads, and is `loading="lazy"`. Cards sit in a grid that wraps to one column at 360 px. Text keys are `projects.<name>.title` and `projects.<name>.text`.
+  - **The editor's card image:** `public/projects/editor.png`, a screenshot of the editor at its default state, made by `scripts/site-images.ts` (below) at the card's display size × 2, pixel data only (§7), and credited in `CREDITS.md`.
+  - **Adding a project** means a folder under `projects/`, a Vite entry, a card, its catalog keys and its image.
+- **Editor page (FR-P14):** `projects/editor/index.html` has the header (a "← Kobo The Wolf" link to `/` with `data-keep-lang`, the ES/EN switch and the theme select), the page title, and today's `#editor` section with `#editor-root`, its loading line and its `<noscript>` line. Its own title and description keys (`editorPage.meta.*`), canonical URL `https://kobothewolf.com/projects/editor/`, hreflang links and Open Graph tags; the Open Graph image stays the site's card image.
+- **Old links (FR-P14):** printed cards and shared links may point at `/#editor`. Pages can't redirect on the server, so `src/main.tsx`, on the landing page only, checks the hash first: `#editor` → `location.replace('/projects/editor/' + location.search)`, which keeps `?lang=` and doesn't add a history entry. It runs before anything else on the page. Without JavaScript the landing page shows normally, and the header button and the project card both lead to the editor.
 - **Style:** the editor's UI tokens (`--ui-*`, `--tinta`, `--chicle`, …) and fonts (Burbuja, Plumon, Lazo, Silk) via `src/theme/ui.css`, shared by the profile and the editor (FR-P7).
 - **Copy** is provisional, in both catalogs, and marked for later polish.
 - **Static profile, one source of text:** profile elements in `index.html` carry `data-i18n="<key>"`. At build time a small Vite plugin fills them, the title and the description from `en.json` (escaped), so the no-JavaScript page and the English catalog can't drift (FR-P6). At runtime the same keys are re-applied with `textContent` when the language changes. The profile is plain HTML; Preact renders only what JavaScript owns (today the editor placeholder, later the editor).
@@ -305,14 +325,14 @@ PDF: front PNG, back PNG ─► jsPDF {unit:'mm', format:[96,56], landscape, com
   - **Sections:** overview, architecture, your data, exports, security, quality, releases. Each one ends with links to its sources on GitHub.
   - **Authoring:** the text lives in the app catalogs (`how.*` keys) and is filled at build time, like the profile, so it reads without JavaScript and the catalog check keeps both languages in step. Paragraphs are plain text; links sit in each section's own list, never inside a translated sentence.
   - **Script:** it loads the main page's `src/main.tsx`, which sets up the language switch and only the parts a page has (the form, the explainer and the editor are skipped when their elements are missing). One entry script keeps the build's chunks as they were; a separate shared chunk made WebKit warn about an unused preload.
-  - **No drift:** the page explains and links; it has no counts or version numbers.
-  - **Language between pages (#79):** a `?lang=` choice isn't remembered (§4), so links from one page to the other (`data-keep-lang`: the OwO details link and the back link) carry the current language. `main.tsx` adds `?lang=<current>` to them at start and on every switch. Without JavaScript they stay plain links. The remembered choice is unchanged.
+  - **No drift:** the page explains and links; it has no counts or version numbers. Copy that describes the site's shape (`how.overview.p1`, "two things on one page") is updated with #96 to the landing page and its projects.
+  - **Language between pages (#79):** a `?lang=` choice isn't remembered (§4), so links from one page to another (`data-keep-lang`: the OwO details link, the back links, the "Make your card" button and the project cards) carry the current language. `main.tsx` adds `?lang=<current>` to them at start and on every switch. Without JavaScript they stay plain links. The remembered choice is unchanged.
   - The OwO explainer's details link points here. The page links back to the main page.
 - **Open Graph image (FR-P5):** `public/og-image.png`, 1200 × 630, published as `https://kobothewolf.com/og-image.png`. The page declares it with `og:image` (absolute, as Open Graph requires), `og:image:width`, `og:image:height`, a localized `og:image:alt`, and `twitter:card` `summary_large_image`.
   - **How it's made:** `scripts/site-images.ts` exports the default front card through the editor's own PNG button and centers it on the page background. It runs in the CI Playwright image, so fonts match CI, and writes pixel data only (§7).
   - **Committed, not rendered by CI at deploy time:** the image is reviewed in its PR, works in every build including local previews, and the deploy needs no artifact handoff.
   - **Keeping it current:** run the script again whenever the default card changes. The E2E test checks its size and that the page declares it.
-- **README images (FR-R1):** the same script writes `docs/images/profile.png` and `docs/images/editor.png` (desktop, English) for the README. A unit test checks that the README covers each FR-R1 item and that its relative links and images exist.
+- **README images (FR-R1):** the same script writes `docs/images/profile.png` (from `/`) and `docs/images/editor.png` (from `/projects/editor/`), desktop and English, for the README, and the projects card image (above). A unit test checks that the README covers each FR-R1 item and that its relative links and images exist.
 
 ### 6.1 Inquiry form `[FR-P8, NFR-3, NFR-4, NFR-5]`
 - **Markup:** a `<form>` in `index.html` with no `action`, hidden until JavaScript removes `hidden` (progressive enhancement). Labels, options and messages are `data-i18n` keys.
@@ -347,7 +367,7 @@ The site is static with no server state. What needs protecting is visitors' brow
 | Malicious embedded image | `artePropio` must match `^data:image/png;base64,` and be ≤ 2 MB; it is decoded and re-encoded on a canvas | T-SEC-2: SVG data URI rejected; 3 MB rejected |
 | Prototype pollution or garbage | validators compiled at build time from `schemas/` (`additionalProperties:false`); `__proto__` and `constructor` rejected; files over 3 MB rejected before parsing | T-SEC-3 |
 | Injected `?lang=` value | allow-listed against `languages.ts`; never reflected into HTML | T-SEC-5 |
-| Injection, third-party loads | CSP meta: `default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'` | T-SEC-4: zero CSP violations and zero off-origin requests in both languages |
+| Injection, third-party loads | the same CSP meta on every page: `default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'` | T-SEC-4: zero CSP violations and zero off-origin requests in both languages |
 | Supply chain | exact pins, lockfile, `npm ci`, `npm audit`, Actions pinned by SHA, gitleaks | CI gates |
 | Domain takeover | account-level domain verification; no stray DNS records | manual checklist |
 | Clickjacking | not mitigable on Pages (no `frame-ancestors` in meta). There are no authenticated actions, so the risk is accepted | — |
@@ -400,12 +420,12 @@ The site is static with no server state. What needs protecting is visitors' brow
 | Level | Tool | Covers |
 |---|---|---|
 | Unit | vitest | marks, store identity and migration, document validation (T-SEC-1–3), pHYs/CRC, sticker() against fixtures, code-cat layout, `t()` fallbacks, language resolution (T-SEC-5) |
-| E2E | Playwright: Chromium, Firefox, WebKit | every variant: edit, switch, mix, export, reload persistence including the user's sticker, `.kobo.json` round-trip, **language switch keeps state**, 360 px with no horizontal scroll, zero console errors, CSP and requests (T-SEC-4), library blocked → buttons disabled, profile readable with JavaScript disabled (FR-P6) |
+| E2E | Playwright: Chromium, Firefox, WebKit | pages: the landing page requests no editor chunk; `/#editor` and `/?lang=es#editor` end on `/projects/editor/` in that language; the header button, project card and back links carry the language; every page's title, description and canonical URL in both languages (FR-P2, P5, P13, P14). Editor, on `/projects/editor/`: every variant: edit, switch, mix, export, reload persistence including the user's sticker, `.kobo.json` round-trip, **language switch keeps state**, 360 px with no horizontal scroll, zero console errors, CSP and requests (T-SEC-4), library blocked → buttons disabled, profile readable with JavaScript disabled (FR-P6) |
 | Controls | Playwright with real clicks | **every** text and piece checkbox on every face hides and restores its element; every select and range driven through the UI (EV §8). Runs in both languages, because labels change and keys must not |
 | Visual | Playwright screenshots | default faces in the editor against baselines generated from P8 with allowed art only (NFR-1) |
 | Export | `kobo check-exports` | PNG and PDF from every variant, rendered in Chromium **and WebKit** (§9) |
 | Code cat | `rustc --edition 2021 -D warnings`, Rust 1.99.1 | the text extracted in each browser compiles with no warnings and runs (§5.4) |
-| A11y | `@axe-core/playwright`, Playwright keyboard | profile and panel, ES and EN, at 1280 and 360 px and on every variant tab: no serious or critical violations (WCAG 2.2 AA tags). Keyboard only: change a text, switch language and export. Every Tab stop shows a focus ring. With reduced motion, nothing animates |
+| A11y | `@axe-core/playwright`, Playwright keyboard | the landing page (profile and projects) and the editor page (panel), ES and EN, at 1280 and 360 px and on every variant tab: no serious or critical violations (WCAG 2.2 AA tags). Keyboard only: change a text, switch language and export. Every Tab stop shows a focus ring. With reduced motion, nothing animates |
 
 - **`ci.yml`** runs on every PR: `npm ci` → typecheck → validate → unit → build → E2E matrix → export checks → rustc → `npm audit` → gitleaks. Exports are uploaded as workflow artifacts.
   - **Export jobs:** `export (chromium)` and `export (webkit)` run the renderer in the Playwright image. It exports every variant at the default sizes, and again with every section at the smallest and at the largest size (FR-E22), and every back in each of its QR layouts (FR-E23), so check-exports covers them all. The jobs upload `exports/<browser>/` as an artifact (kept 14 days). The Chromium job also runs `pdf-vector` on `tests/fixtures/documents/mezcla.kobo.json`, a mixed card with changed texts, into `exports/chromium/vector/`.
@@ -415,7 +435,7 @@ The site is static with no server state. What needs protecting is visitors' brow
 - **Fixture pages:** behavior that needs a real browser but must not ship, such as CSS scoping with deliberately conflicting variants, is tested on fixture pages under `e2e/fixtures/`. They're built by their own Vite config with the same plugins and served by a second Playwright web server, so the production build stays unchanged.
   - `scoping/`: two conflicting demo variants (§5.1).
   - `caras/`: every real face from every style, mounted through `src/styles.ts` with its default background. Each face is 960 × 560, every image loads from the origin, no console errors, and each face renders at most `max_fuentes_por_cara` fonts. The page awaits each variant's `montar`, so the code cat is drawn and its text saved for the `rustc` job.
-- **P8 baselines (NFR-1):** `scripts/p8-baselines.ts` opens a local copy of P8 (private, never committed) in the CI Playwright image, sets each face to the editor's default state through `window.__bk` (with `"feliz"` art on the socks front), hides the guides and saves each face at 960 × 560 to `e2e/baselines/<browser>/<face>.png`. The visual test screenshots each default face in the editor at scale 1 and compares with Playwright's comparator, which skips anti-aliased pixels. Chromium and Firefox must match exactly otherwise. WebKit paints the same face slightly differently from page to page (the phase of dashed lines, image edges), so it may differ in up to 0.5 % of the face. The baselines show only allowed art, apply the approved changes since P8 (the "feliz" art, the socks back greeting in Burbuja, #12) and carry pixel data only. The code-cat front's baselines can't come from P8 since #75 changed its text size, so they're screenshots of that face in the editor, made in the same CI image (`npx playwright test e2e/visual.spec.ts -g cod-f --update-snapshots`). `scripts/p8-baselines.ts` leaves them alone.
+- **P8 baselines (NFR-1):** they show the card faces only, not the page, so moving the editor to its own page (#96) leaves them unchanged; the visual test just opens `/projects/editor/`. `scripts/p8-baselines.ts` opens a local copy of P8 (private, never committed) in the CI Playwright image, sets each face to the editor's default state through `window.__bk` (with `"feliz"` art on the socks front), hides the guides and saves each face at 960 × 560 to `e2e/baselines/<browser>/<face>.png`. The visual test screenshots each default face in the editor at scale 1 and compares with Playwright's comparator, which skips anti-aliased pixels. Chromium and Firefox must match exactly otherwise. WebKit paints the same face slightly differently from page to page (the phase of dashed lines, image edges), so it may differ in up to 0.5 % of the face. The baselines show only allowed art, apply the approved changes since P8 (the "feliz" art, the socks back greeting in Burbuja, #12) and carry pixel data only. The code-cat front's baselines can't come from P8 since #75 changed its text size, so they're screenshots of that face in the editor, made in the same CI image (`npx playwright test e2e/visual.spec.ts -g cod-f --update-snapshots`). `scripts/p8-baselines.ts` leaves them alone.
 - Tests name their requirement IDs.
 
 ## 11. Dependencies `[NFR-10]`
@@ -476,8 +496,8 @@ Fonts are checked without fontkit: `cli/font-cmap.ts` reads only the cmap, uncom
 | M4 | Editor UI on the page: panel, preview, tabs, controls, both languages; controls test; visual parity | FR-E1–E13, E21, FR-P2 |
 | M5 | Browser export plus 3-engine export checks; jsPDF 4 verification | FR-E14, E15, B2 |
 | M6 | CLI vector PDF | FR-B1 |
-| M7 | Accessibility pass, Open Graph image, README screenshots, `v1.0.0` | FR-P3, NFR-6 |
-| v2 | edgy-2000s, polished profile or portfolio, localized card defaults, URL-hash sharing, crop marks, PWA | — |
+| M7 | Accessibility pass, Open Graph image, README screenshots, landing page with projects and the editor on its own page (#96), `v1.0.0` | FR-P2, P3, P13, P14, NFR-6 |
+| v2 | edgy-2000s, polished profile copy, more projects, a blog, localized card defaults, URL-hash sharing, crop marks, PWA | — |
 
 ## 15. Risks and open design questions
 | Risk / question | Mitigation or default |

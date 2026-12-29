@@ -26,6 +26,7 @@ MIT, like the code (see `LICENSE`).
 | `styles/boykisser-uwu/assets/qr-telegram-KoboTheWolf.png` | QR code for https://t.me/KoboTheWolf |
 | `public/favicon.svg` | Heart icon |
 | `public/og-image.png` | Open Graph image: the default Certificate card, made in the editor by `scripts/site-images.ts`. It shows the `st-licencia.png` sticker credited above |
+| `public/projects/editor.png` | The editor's project card on the landing page: a screenshot of the editor at its default state, made by `scripts/site-images.ts`. It shows the default Certificate faces and their stickers, credited above |
 
 ## Fonts
 SIL Open Font License 1.1. Each license sits next to its file in `src/theme/fonts/`.

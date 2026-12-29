@@ -14,7 +14,7 @@ async function open(page: Page, lang: 'en' | 'es' = 'en') {
     if (msg.type() === 'error' || msg.type() === 'warning') problems.push(`${msg.type()}: ${msg.text()}`);
   });
   page.on('pageerror', (err) => problems.push(err.message));
-  await page.goto(`/?lang=${lang}&test#editor`);
+  await page.goto(`/projects/editor/?lang=${lang}&test`);
   await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
 }
 

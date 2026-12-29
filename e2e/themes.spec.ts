@@ -59,7 +59,7 @@ test('FR-P10 the theme is remembered and applied before the page script runs', a
 });
 
 test('FR-P10 the cards and their exports are the same in every theme', async ({ page }) => {
-  await open(page, '/?lang=en#editor');
+  await open(page, '/projects/editor/?lang=en');
   await expect(page.locator('#ed-png-frente')).toBeEnabled();
   const face = () =>
     page.locator('.ed-visor [data-cara="cer-f"]').evaluate((el) => {
@@ -109,7 +109,7 @@ test.describe('FR-P10 at 360 px', () => {
 
 for (const lang of ['en', 'es'] as const) {
   test(`NFR-6 FR-P10 ${lang}: no serious accessibility problems in any theme`, async ({ page }) => {
-    await page.goto(`/?lang=${lang}#editor`);
+    await page.goto(`/projects/editor/?lang=${lang}`);
     await expect(page.locator('#ed-png-frente')).toBeEnabled();
     for (const theme of THEMES) {
       await page.getByLabel(LABEL[lang]).selectOption(theme);

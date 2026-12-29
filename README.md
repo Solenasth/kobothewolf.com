@@ -1,15 +1,15 @@
 # kobothewolf.com
 
-My site and a live demo of my freelance work: a short profile and the **KOBO.EXE card editor**. You can design and export print-ready business cards (90 × 50 mm with 3 mm bleed) in the boykisser-uwu style, in Spanish or English: a 300 dpi PNG per face and a 2-page print PDF, all made in your browser.
+My site and a showcase of my freelance work: a short profile and my projects. The first project is the **KOBO.EXE card editor**, at [kobothewolf.com/projects/editor/](https://kobothewolf.com/projects/editor/). You can design and export print-ready business cards (90 × 50 mm with 3 mm bleed) in the boykisser-uwu style, in Spanish or English: a 300 dpi PNG per face and a 2-page print PDF, all made in your browser.
 
 **Live:** https://kobothewolf.com
 
-What's live and what changed is in [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/Solenasth/kobothewolf.com/releases). The last milestone before v1.0.0 (M7: accessibility, the Open Graph image and this README, and a few page features) is in progress.
+What's live and what changed is in [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/Solenasth/kobothewolf.com/releases). The last milestone before v1.0.0 (M7: accessibility, the Open Graph image and this README, a few page features, and the landing page with the editor on its own page) is in progress.
 
 ## Screenshots
-![The profile at the top of kobothewolf.com: name, contacts and the inquiry form](docs/images/profile.png)
+![The landing page at kobothewolf.com: name, the projects section with the card editor, contacts and the inquiry form](docs/images/profile.png)
 
-![The card editor: variant tabs, export buttons, the text panel and the front and back of the default Certificate card](docs/images/editor.png)
+![The card editor on its own page: variant tabs, export buttons, the text panel and the front and back of the default Certificate card](docs/images/editor.png)
 
 ## How it works
 - **Everything runs in your browser.** Your texts, your drawing (turned into a sticker in a Web Worker) and your exports never leave it. The page loads nothing from other sites, which its Content Security Policy enforces.

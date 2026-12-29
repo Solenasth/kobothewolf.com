@@ -1,6 +1,6 @@
 # Requirements: kobothewolf.com (profile + KOBO.EXE card editor)
 
-**Status:** Approved 2026-11-06 (rev. 14: FR-E23 side-by-side layout, #83; rev. 13: FR-P10, #61; rev. 12: FR-P9, #60; rev. 11: FR-E23, #74; rev. 10: FR-E22, #73; rev. 9: FR-P12, #66; rev. 8: FR-P11, #65; rev. 7: FR-B3 contact rule applies to back faces, #5; rev. 6: FR-P8, #30; rev. 5: FR-P1, #4; rev. 4: FR-R6, #24)
+**Status:** Approved 2026-12-09 (rev. 15: landing page and projects, G-3, D-9, FR-P1, FR-P2, FR-P4, FR-P5, FR-P13, FR-P14, NFR-2, §8, Q4, #96; rev. 14: FR-E23 side-by-side layout, #83; rev. 13: FR-P10, #61; rev. 12: FR-P9, #60; rev. 11: FR-E23, #74; rev. 10: FR-E22, #73; rev. 9: FR-P12, #66; rev. 8: FR-P11, #65; rev. 7: FR-B3 contact rule applies to back faces, #5; rev. 6: FR-P8, #30; rev. 5: FR-P1, #4; rev. 4: FR-R6, #24)
 **Companion:** [DESIGN.md](DESIGN.md) · decisions in [decisions/](decisions/)
 **Inputs** (historical, superseded by this document; redacted copies go in `docs/origin/`, FR-R2):
 - **GP:** "Port the variant editor to GitHub Pages", the minimal single-file port.
@@ -12,23 +12,23 @@ A requirement taken from an input names it in brackets, e.g. `[EV FR-3]`.
 ---
 
 ## 1. Purpose
-A static, public, single-page site at `https://kobothewolf.com`. A short profile (contact and experience) sits on top, and a live rebuild of the KOBO.EXE card editor sits below it. Visitors create, edit and export print-ready business cards in the boykisser-uwu style, in Spanish or English.
+A static, public site at `https://kobothewolf.com`. The landing page has a short profile (contact and experience) and a projects section. The first project is a live rebuild of the KOBO.EXE card editor, on its own page, where visitors create, edit and export print-ready business cards in the boykisser-uwu style, in Spanish or English.
 
 The site is a freelance showcase on two levels:
-- **The product:** the page and the editor.
+- **The product:** the site and its projects, starting with the editor.
 - **The process:** the public repository shows spec-driven development, with requirements, design, decision records, issues, PRs, CI and clean git history.
 
 ## 2. Users
 | User | Need |
 |---|---|
 | **Prospective client** | Judge Kobo's work quickly: the live page, the editor, and how the repo was built |
-| **Card recipient** (scanned the QR) | Land on the page, see who Kobo is, and make their own card right there |
+| **Card recipient** (scanned the QR) | Land on the site, see who Kobo is and their work, and reach the editor in one tap to make their own card |
 | **Kobo** (owner) | Design and export their own print-ready cards, and add variants without touching editor code |
 
 ## 3. Goals
 - **G-1** A working demo plus a public repo that are both client-presentable, process included.
 - **G-2** Feature parity with P8, then the improvements from EV.
-- **G-3** The printed QR resolves to a page where the editor is reachable without leaving it. Kobo owns `kobothewolf.com` and `kobothewolf.dev`; v1 uses the `.com`, and the QR target can change later.
+- **G-3** The printed QR resolves to the landing page, where the editor is one prominent link away (rev. 15, decision 0009; until then the editor was on that page). Kobo owns `kobothewolf.com` and `kobothewolf.dev`; v1 uses the `.com`, and the QR target can change later.
 - **G-4** Static only: free hosting, no backend, no runtime third parties.
 - **G-5** Fully usable in Spanish and English, and built so adding a language takes data only.
 
@@ -38,21 +38,22 @@ The site is a freelance showcase on two levels:
 | D-1 | The v1 scope is the full rebuild (EV architecture) | [0001](decisions/0001-scope-full-rebuild.md) |
 | D-2 | One repo on `kobothewolf.com` | [0002](decisions/0002-one-repo-on-kobothewolf-com.md) |
 | D-3 | Public repo and site. Meme-template art stays (credited); unknown-author art is removed and "Cara feliz" replaces "Suéter rosa" | [0003](decisions/0003-public-repo-and-art.md) |
-| D-4 | One page: profile above the editor, ES/EN with a language selector, in the editor's visual style | [0004](decisions/0004-single-page-bilingual.md) |
+| D-4 | ~~One page: profile above the editor~~, ES/EN with a language selector, in the editor's visual style. Superseded by D-9 | [0004](decisions/0004-single-page-bilingual.md) |
 | D-5 | The repository and its history are part of the showcase; merge commits, signed | [0005](decisions/0005-repo-as-showcase.md) |
+| D-9 | A landing page with a projects section at `/`; each project under `/projects/<name>/`, the editor at `/projects/editor/`. ES/EN and the editor's style stay as in D-4 | [0009](decisions/0009-landing-and-projects.md) |
 
 ---
 
 ## 5. Functional requirements
 
-### 5.1 Page and profile (FR-P)
+### 5.1 Pages and profile (FR-P)
 | ID | Requirement |
 |---|---|
-| FR-P1 | `https://kobothewolf.com/` is a single page. The **profile** sits on top: name, a one-line pitch, a short and deliberately general experience summary (13+ years), and contact: Telegram `@KoboTheWolf` (`https://t.me/KoboTheWolf`) and `contact@kobothewolf.com`. No other email address is ever published. The **editor** sits below. Final copy will be polished later; v1 copy is provisional, and the pitch is a placeholder. |
-| FR-P2 | The profile includes a "Make your card" link that jumps to the editor (`#editor`). |
+| FR-P1 | `https://kobothewolf.com/` is the **landing page**. It has the **profile**: name, a one-line pitch, a short and deliberately general experience summary (13+ years), and contact: Telegram `@KoboTheWolf` (`https://t.me/KoboTheWolf`) and `contact@kobothewolf.com`. No other email address is ever published. It also has the projects section (FR-P13). Final copy will be polished later; v1 copy is provisional, and the pitch is a placeholder. |
+| FR-P2 | The landing page's header has a prominent "Make your card" link to the editor's page (FR-P14), so a visitor who scanned a card's QR reaches the editor in one tap (G-3). |
 | FR-P3 | A short "How this was built" line links to the public repo and its spec documents. |
-| FR-P4 | A custom 404 page links back to the page. |
-| FR-P5 | The page has a `<title>`, `<meta name="description">`, `<html lang>`, a favicon, and Open Graph tags (title, description, image). |
+| FR-P4 | A custom 404 page links back to the landing page. |
+| FR-P5 | Every page has its own `<title>`, `<meta name="description">`, canonical URL, `<html lang>`, a favicon, and Open Graph tags (title, description, image). |
 | FR-P6 | Contact details and the profile are readable even if the editor's JavaScript fails to load. |
 | FR-P7 | The profile uses the editor's boykisser-uwu UI style (palette, fonts, buttons), not a separate neutral style. |
 | FR-P8 | An inquiry / quote form (name, reply email, type, message) composes an email to `contact@kobothewolf.com` in the active language and opens it in the visitor's email app. Nothing is sent or stored by the site. The address stays visible, and a "Copy message" button covers visitors without an email app. Without JavaScript the form is hidden and the email link remains. |
@@ -60,6 +61,8 @@ The site is a freelance showcase on two levels:
 | FR-P10 | Visitors can switch the page between themes drawn from the cards (colors and background); the default is the current look. The choice is remembered per browser and applied before the page paints. Every theme keeps text at WCAG AA and focus rings at 3:1. Themes change the page only, never the card or its exports. |
 | FR-P11 | The profile has an "OwO wats dis?!" disclosure: a short, playful explanation of the project (your card stays in your browser, how it's built, the tech), in both languages and readable without JavaScript, ending in a link to the technical details.  |
 | FR-P12 | A "How it works" page explains the whole project for curious visitors (architecture, your data, exports, security, quality, releases), linking each part to its source documents. It's in both languages, readable without JavaScript, and linked from the FR-P11 explainer. |
+| FR-P13 | The landing page has a **projects** section with one card per project: a screenshot, its name, a one-line description and a link to its page. Today it lists one project, the KOBO.EXE card editor. Adding a project takes a card and a page, with no changes to the others. It's in both languages and readable without JavaScript. |
+| FR-P14 | The card editor lives at `https://kobothewolf.com/projects/editor/`, with the language selector, the theme switcher and a link back to the landing page. Old links to the editor (`/#editor`, with or without `?lang=`) open it in the same language. The landing page loads none of the editor's code. |
 
 ### 5.2 Languages (FR-I)
 | ID | Requirement |
@@ -131,7 +134,7 @@ The site is a freelance showcase on two levels:
 | ID | Requirement |
 |---|---|
 | NFR-1 **Fidelity** | For the same state, editor faces render pixel-identical to P8 outside antialiased regions. This excludes art removed under D-3. `[EV §7]` |
-| NFR-2 **Performance** | The profile renders before the editor's code loads (LCP < 2.5 s on a mid-range phone over 4G). Exporting one face takes under 3 s on a mid-range laptop. Total initial transfer is under 3 MB (P8 was 4 MB). `[EV §7]` |
+| NFR-2 **Performance** | The landing page loads none of the editor's code, and the editor page renders its header before the editor's code loads (LCP < 2.5 s on a mid-range phone over 4G, for both). Exporting one face takes under 3 s on a mid-range laptop. Each page's initial transfer is under 3 MB (P8 was 4 MB). `[EV §7]` |
 | NFR-3 **No third parties** | No runtime request leaves the origin: fonts, libraries and images are self-hosted, with no analytics or CDNs. Once loaded, the editor works offline. `[GP AC-3, EV §7]` |
 | NFR-4 **Security** | User text is never parsed as HTML. Imported `.kobo.json` is untrusted: schema-validated, size-limited, and embedded images are restricted to re-encoded PNG. A Content Security Policy is set. Every control has a negative test. |
 | NFR-5 **Privacy** | Uploaded images and documents stay in the browser. Nothing personal goes in the public repo beyond the public contact details already printed on the cards. |
@@ -154,7 +157,9 @@ The site is a freelance showcase on two levels:
 - AI-generated images; Canva integration.
 - Free canvas editing (drag to move).
 - The edgy-2000s style. The architecture supports it, but its art is blocked until cleared.
-- A polished profile or portfolio, and multi-page navigation (planned for later).
+- A polished profile (the copy stays provisional), and projects beyond the editor (added later, each through its own issue).
+- A blog (planned; its own issue).
+- Per-language URLs (`/es/`, `/en/`).
 - Sharing via URL hash, crop-mark pages, color test page, PWA install, single-file build, localized card defaults.
 
 ## 9. Resolved questions (2026-10-25)
@@ -163,7 +168,7 @@ The site is a freelance showcase on two levels:
 | Q1 | Kobo owns `.com` and `.dev`; v1 uses `.com`. The QR target can change later. |
 | Q2 | "Cara feliz" replaces "Suéter rosa" as the Programming socks default. |
 | Q3 | Spanish and English with a language selector; architected for translation (FR-I). |
-| Q4 | One page: provisional profile (contact and general experience) above the editor. |
+| Q4 | One page: provisional profile (contact and general experience) above the editor. Superseded by D-9 (2026-12-09): a landing page with the profile and a projects section, the editor at `/projects/editor/`. |
 | Q5 | The editor's own style, not a neutral one. |
 | Q6 | MIT for code. |
 | Q7 | The repo is named `kobothewolf.com`. |

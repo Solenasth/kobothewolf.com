@@ -104,10 +104,8 @@ test.describe('FR-P8 inquiry form', () => {
     await capture(page);
     await page.goto('/?lang=en');
     await page.evaluate(() => document.fonts.ready);
-    // The editor loads after the page, then warms up its export (fonts and images);
-    // let all of it finish so only the form is measured.
-    await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
-    await expect(page.locator('#ed-png-frente')).toBeEnabled();
+    // Let the page's fonts and images finish so only the form is measured. The
+    // editor isn't on this page any more (#96).
     await page.waitForLoadState('networkidle');
     const requests: string[] = [];
     page.on('request', (req) => requests.push(req.url()));
