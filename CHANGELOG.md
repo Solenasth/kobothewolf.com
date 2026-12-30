@@ -2,6 +2,33 @@
 
 All notable changes, grouped by conventional-commit type, one section per release. From v0.7.0, release-please writes the entries, one line per conventional commit ([decision 0008](docs/decisions/0008-release-please.md)). Up to v0.6.0 they were written by hand, one line per merged PR.
 
+## [1.0.0](https://github.com/Solenasth/kobothewolf.com/compare/v0.9.1...v1.0.0) (2026-12-30)
+
+
+### Features
+
+* **page:** landing page with projects; the editor gets its own page ([9c3f044](https://github.com/Solenasth/kobothewolf.com/commit/9c3f044e592ff7e39f82627230da4ab901b22c62)), closes [#96](https://github.com/Solenasth/kobothewolf.com/issues/96)
+* **page:** landing page with projects; the editor moves to /projects/editor/ ([#97](https://github.com/Solenasth/kobothewolf.com/issues/97)) ([ebf5c81](https://github.com/Solenasth/kobothewolf.com/commit/ebf5c81cbefbec57f802fe0be079152ae09130a5))
+
+
+### Fixes
+
+* **deps:** update parse5 to 8.1.1 for GHSA-wp8c-jm64-5g84 ([ef55513](https://github.com/Solenasth/kobothewolf.com/commit/ef555135364c98b655669feac872dc435cb6b8d9)), closes [#101](https://github.com/Solenasth/kobothewolf.com/issues/101)
+* **deps:** update parse5 to 8.1.1 for GHSA-wp8c-jm64-5g84 ([#102](https://github.com/Solenasth/kobothewolf.com/issues/102)) ([cd9a54f](https://github.com/Solenasth/kobothewolf.com/commit/cd9a54f7106c910689fc10442e04d45f96788163))
+* **deps:** update vite to 8.3.8 for GHSA-p4f5-76q4-ffq7 ([67b9f06](https://github.com/Solenasth/kobothewolf.com/commit/67b9f06856889e71b6a06077db3536a28f83749e)), closes [#98](https://github.com/Solenasth/kobothewolf.com/issues/98)
+* **deps:** update vite to 8.3.8 for GHSA-p4f5-76q4-ffq7 ([#99](https://github.com/Solenasth/kobothewolf.com/issues/99)) ([e1f3dd5](https://github.com/Solenasth/kobothewolf.com/commit/e1f3dd546c1b1b867e3ea82964129cea14089f05))
+
+
+### Docs
+
+* specify the landing page and projects (FR-P13, FR-P14, DESIGN rev. 39) ([485db48](https://github.com/Solenasth/kobothewolf.com/commit/485db483ec81dcf1dff66374c88621342cb27249)), closes [#96](https://github.com/Solenasth/kobothewolf.com/issues/96)
+
+
+### CI and tests
+
+* **e2e:** wait for the editor before following the back link ([b50d9ff](https://github.com/Solenasth/kobothewolf.com/commit/b50d9fff0f9da084fa25723d3cc1ebe65b87773a)), closes [#104](https://github.com/Solenasth/kobothewolf.com/issues/104)
+* **e2e:** wait for the editor before following the back link ([#105](https://github.com/Solenasth/kobothewolf.com/issues/105)) ([3910524](https://github.com/Solenasth/kobothewolf.com/commit/39105247241a6eb92f514efc825853dc52f4c721))
+
 ## [0.9.1](https://github.com/Solenasth/kobothewolf.com/compare/v0.9.0...v0.9.1) (2026-12-09)
 
 
