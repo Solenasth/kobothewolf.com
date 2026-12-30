@@ -75,6 +75,9 @@ for (const lang of LANGS) {
   test(`FR-P14 ${lang}: the editor's page links home in the same language`, async ({ page }) => {
     watch(page);
     await page.goto(`${EDITOR}?lang=${lang}`);
+    // Leaving mid-load cancels the editor's fetches, which Firefox logs as warnings (#104).
+    await expect(page.locator('.ed-visor [data-cara]')).toHaveCount(2);
+    await expect(page.locator('#ed-png-frente')).toBeEnabled();
     await page.getByRole('link', { name: COPY[lang].home }).click();
     await expect(page).toHaveURL(new RegExp(`/\\?lang=${lang}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
