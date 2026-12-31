@@ -37,12 +37,48 @@ test('NFR-2 the editor code loads after the page and its largest paint', async (
     const editor = performance.getEntriesByType('resource').filter((r) => /\/assets\/editor-[\w-]+\.js$/.test(r.name));
     return { load: nav.loadEventStart, editor: editor.map((r) => r.startTime), lcp: (window as unknown as { lcp: number[] }).lcp };
   });
-  expect(timing.editor).toHaveLength(1);
-  expect(timing.editor[0]!).toBeGreaterThanOrEqual(timing.load);
+  // Every message carries the measured times, so a failure says why (#103).
+  const measured = JSON.stringify(timing);
+  expect(timing.editor, measured).toHaveLength(1);
+  expect(timing.editor[0]!, measured).toBeGreaterThanOrEqual(timing.load);
   // The page's first largest paint comes before the editor is fetched. (A later
   // entry can follow a web-font swap; it isn't caused by the editor.) Firefox gives
   // both times in whole milliseconds, so the two can tie (#18).
-  if (timing.lcp.length) expect(timing.editor[0]!).toBeGreaterThanOrEqual(timing.lcp[0]!);
+  if (timing.lcp.length) expect(timing.editor[0]!, measured).toBeGreaterThanOrEqual(timing.lcp[0]!);
+  expect(problems, measured).toEqual([]);
+});
+
+/** When the editor chunk started loading, and the page's load event. */
+const editorStart = (page: Page) =>
+  page.evaluate(() => ({
+    load: (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming).loadEventStart,
+    editor: performance.getEntriesByType('resource').filter((r) => /\/assets\/editor-[\w-]+\.js$/.test(r.name)).map((r) => r.startTime),
+  }));
+
+test('NFR-2 without the LCP API, the editor still loads after the page', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(PerformanceObserver, 'supportedEntryTypes', { value: Object.freeze(['navigation', 'resource']) });
+  });
+  await open(page);
+  const timing = await editorStart(page);
+  expect(timing.editor, JSON.stringify(timing)).toHaveLength(1);
+  expect(timing.editor[0]!, JSON.stringify(timing)).toBeGreaterThanOrEqual(timing.load);
+  expect(problems).toEqual([]);
+});
+
+test('NFR-2 with no LCP entry (as in a background tab), the editor loads after 2 s', async ({ page }) => {
+  await page.addInitScript(() => {
+    const observe = PerformanceObserver.prototype.observe;
+    PerformanceObserver.prototype.observe = function (options) {
+      if (options?.type !== 'largest-contentful-paint') observe.call(this, options);
+    };
+  });
+  await open(page);
+  const hasLcp = await page.evaluate(() => PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint'));
+  test.skip(!hasLcp, 'no LCP API in this browser: the test above covers it');
+  const timing = await editorStart(page);
+  expect(timing.editor, JSON.stringify(timing)).toHaveLength(1);
+  expect(timing.editor[0]!, JSON.stringify(timing)).toBeGreaterThanOrEqual(timing.load + 2000);
   expect(problems).toEqual([]);
 });
 
