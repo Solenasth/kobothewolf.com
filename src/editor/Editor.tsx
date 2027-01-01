@@ -184,10 +184,12 @@ function Viewer({ session, id, heading, name, guias }: { session: Session; id: s
     session.shown(id);
   }, [session, id]);
 
-  useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => {
-      escala.current!.style.setProperty('--k', String(entry!.contentRect.width / 960));
-    });
+  // The scale is set before the first paint, so a face never shows at the CSS
+  // default; the observer keeps it in step with later resizes (DESIGN §5.6, #107).
+  useLayoutEffect(() => {
+    const scale = (width: number) => escala.current!.style.setProperty('--k', String(width / 960));
+    scale(visor.current!.getBoundingClientRect().width);
+    const observer = new ResizeObserver(([entry]) => scale(entry!.contentRect.width));
     observer.observe(visor.current!);
     return () => observer.disconnect();
   }, []);
