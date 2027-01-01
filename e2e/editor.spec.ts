@@ -97,6 +97,31 @@ test('FR-E2 both default faces show at scale, side by side on a wide screen', as
   expect(problems).toEqual([]);
 });
 
+test('FR-E2 a face is at scale in its first painted frame', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  // Read each viewer's scale in the first animation frame after both faces are in,
+  // which runs before that frame is painted (#107).
+  await page.addInitScript(() => {
+    const w = window as unknown as { first?: { k: string; width: number }[] };
+    const observer = new MutationObserver(() => {
+      if (document.querySelectorAll('.ed-escala [data-cara]').length < 2) return;
+      observer.disconnect();
+      requestAnimationFrame(() => {
+        w.first = [...document.querySelectorAll<HTMLElement>('.ed-escala')].map((el) => ({
+          k: el.style.getPropertyValue('--k'),
+          width: el.parentElement!.getBoundingClientRect().width,
+        }));
+      });
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
+  await open(page);
+  const first = await page.waitForFunction(() => (window as unknown as { first?: unknown }).first).then((h) => h.jsonValue() as Promise<{ k: string; width: number }[]>);
+  expect(first).toHaveLength(2);
+  for (const { k, width } of first) expect(Number(k), JSON.stringify(first)).toBeCloseTo(width / 960, 3);
+  expect(problems).toEqual([]);
+});
+
 test('FR-E1 front and back mix across variants, and the choice survives a reload', async ({ page }) => {
   await open(page);
   await select(page, 'Front').selectOption('lic-f');

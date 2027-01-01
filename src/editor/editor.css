@@ -69,7 +69,7 @@
 .chk input { accent-color: var(--ui-focus); width: 18px; height: 18px; flex: none; }
 .chk input:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
 
-/* A face at scale: --k is the viewer width ÷ 960, set by a ResizeObserver */
+/* A face at scale: --k is the viewer width ÷ 960, set before the first paint and kept by a ResizeObserver */
 .ed-cara h3 {
   margin: 0 0 6px; font: 13px Silk, monospace; letter-spacing: .6px; text-transform: uppercase; color: var(--ui-muted);
   display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
