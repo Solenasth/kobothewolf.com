@@ -62,9 +62,11 @@ if (inquiry) setUpInquiryForm(inquiry);
 // The explainer and the release notes are both <details>; Escape closes them.
 for (const details of document.querySelectorAll<HTMLDetailsElement>('#owo, #version')) setUpExplainer(details);
 
-// The editor loads after the page has loaded and painted a frame, when the
-// browser is idle, so the profile never waits for it (NFR-2, DESIGN §5.6). On a
-// fast load, `load` can fire before the first paint, hence the frame.
+// The editor loads after the page has loaded and its first largest paint is on
+// screen, when the browser is idle, so the page never waits for it (NFR-2, DESIGN
+// §5.6). A frame alone isn't enough: under load, the frame can reach the screen
+// after the next task (#103). Without an LCP entry within 2 s (no API, or a tab
+// opened in the background), it waits one frame instead.
 const editorRoot = document.getElementById('editor-root');
 if (editorRoot) {
   editorRoot.querySelector<HTMLElement>('[data-i18n="editor.loading"]')?.removeAttribute('hidden');
@@ -79,7 +81,21 @@ if (editorRoot) {
       },
     );
   const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 200));
-  const afterPaint = () => requestAnimationFrame(() => setTimeout(whenIdle, 0));
+  const afterFrame = () => requestAnimationFrame(() => setTimeout(whenIdle, 0));
+  const afterPaint = () => {
+    if (typeof PerformanceObserver === 'undefined' || !PerformanceObserver.supportedEntryTypes?.includes('largest-contentful-paint')) return afterFrame();
+    let done = false;
+    const next = () => {
+      if (done) return;
+      done = true;
+      observer.disconnect();
+      clearTimeout(timer);
+      afterFrame();
+    };
+    const observer = new PerformanceObserver(next);
+    const timer = setTimeout(next, 2000);
+    observer.observe({ type: 'largest-contentful-paint', buffered: true });
+  };
   if (document.readyState === 'complete') afterPaint();
   else addEventListener('load', afterPaint, { once: true });
 }
