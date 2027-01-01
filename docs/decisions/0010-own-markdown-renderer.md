@@ -1,6 +1,6 @@
 # 0010: The blog uses the site's own Markdown renderer and highlighter
 
-**Date:** 2027-01-01 · **Status:** Proposed (#111).
+**Date:** 2027-01-01 · **Status:** Accepted (#111).
 
 ## Context
 The blog (REQUIREMENTS §5.7) is written as Markdown files and rendered to static HTML at build time. That needs a Markdown parser and, for code blocks, a syntax highlighter. The site keeps dependencies minimal (NFR-10), and the repo is a showcase of how Kobo builds software (D-5). The release notes already use a tiny in-house renderer for `**bold**`, `` `code` `` and links (DESIGN §6), which is far from enough for posts.

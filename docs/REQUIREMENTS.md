@@ -1,6 +1,6 @@
 # Requirements: kobothewolf.com (profile, projects and blog)
 
-**Status:** Approved 2026-12-09. Rev. 16 (blog, Markdown renderer project, reactions endpoint; §1, §2, G-4, D-10, D-11, FR-P15, §5.7, §5.8, NFR-2–NFR-5, §8, #111) awaiting approval. (rev. 15: landing page and projects, G-3, D-9, FR-P1, FR-P2, FR-P4, FR-P5, FR-P13, FR-P14, NFR-2, §8, Q4, #96; rev. 14: FR-E23 side-by-side layout, #83; rev. 13: FR-P10, #61; rev. 12: FR-P9, #60; rev. 11: FR-E23, #74; rev. 10: FR-E22, #73; rev. 9: FR-P12, #66; rev. 8: FR-P11, #65; rev. 7: FR-B3 contact rule applies to back faces, #5; rev. 6: FR-P8, #30; rev. 5: FR-P1, #4; rev. 4: FR-R6, #24)
+**Status:** Approved 2027-01-01 (rev. 16: blog, Markdown renderer project, reactions endpoint; §1, §2, G-4, D-10, D-11, FR-P15, §5.7, §5.8, NFR-2–NFR-5, §8, #111; rev. 15: landing page and projects, G-3, D-9, FR-P1, FR-P2, FR-P4, FR-P5, FR-P13, FR-P14, NFR-2, §8, Q4, #96; rev. 14: FR-E23 side-by-side layout, #83; rev. 13: FR-P10, #61; rev. 12: FR-P9, #60; rev. 11: FR-E23, #74; rev. 10: FR-E22, #73; rev. 9: FR-P12, #66; rev. 8: FR-P11, #65; rev. 7: FR-B3 contact rule applies to back faces, #5; rev. 6: FR-P8, #30; rev. 5: FR-P1, #4; rev. 4: FR-R6, #24)
 **Companion:** [DESIGN.md](DESIGN.md) · decisions in [decisions/](decisions/)
 **Inputs** (historical, superseded by this document; redacted copies go in `docs/origin/`, FR-R2):
 - **GP:** "Port the variant editor to GitHub Pages", the minimal single-file port.
@@ -43,7 +43,7 @@ The site is a freelance showcase on two levels:
 | D-5 | The repository and its history are part of the showcase; merge commits, signed | [0005](decisions/0005-repo-as-showcase.md) |
 | D-9 | A landing page with a projects section at `/`; each project under `/projects/<name>/`, the editor at `/projects/editor/`. ES/EN and the editor's style stay as in D-4 | [0009](decisions/0009-landing-and-projects.md) |
 | D-10 | The blog is rendered by the site's own Markdown renderer and code highlighter, not a library; the renderer is a project in its own right | [0010](decisions/0010-own-markdown-renderer.md) |
-| D-11 | Blog reactions are counted by a small endpoint of the site's own (a Cloudflare Worker with D1), the site's first server-side piece; it stores counts only | [0011](decisions/0011-reactions-endpoint.md) |
+| D-11 | Blog reactions are counted by a small endpoint of the site's own (a Cloudflare Worker with D1 at launch, planned to move to a home server behind a managed relay, #119), the site's first server-side piece; it stores counts only | [0011](decisions/0011-reactions-endpoint.md) |
 
 ---
 
