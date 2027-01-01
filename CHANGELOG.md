@@ -2,6 +2,22 @@
 
 All notable changes, grouped by conventional-commit type, one section per release. From v0.7.0, release-please writes the entries, one line per conventional commit ([decision 0008](docs/decisions/0008-release-please.md)). Up to v0.6.0 they were written by hand, one line per merged PR.
 
+## [1.0.1](https://github.com/Solenasth/kobothewolf.com/compare/v1.0.0...v1.0.1) (2027-01-01)
+
+
+### Fixes
+
+* **editor:** set the viewer scale before the first paint ([7271e33](https://github.com/Solenasth/kobothewolf.com/commit/7271e33a3a83ae38bd9e8483281ce79cf2fa506d)), closes [#107](https://github.com/Solenasth/kobothewolf.com/issues/107)
+* **editor:** set the viewer scale before the first paint ([#109](https://github.com/Solenasth/kobothewolf.com/issues/109)) ([849a3a0](https://github.com/Solenasth/kobothewolf.com/commit/849a3a01e81c01b86f1d723774b6e0f3c80cd347))
+* **page:** load the editor only after the first largest paint ([f427d63](https://github.com/Solenasth/kobothewolf.com/commit/f427d63d3198430347a9225fa5b51c4e1c7cf1aa)), closes [#103](https://github.com/Solenasth/kobothewolf.com/issues/103)
+* **page:** load the editor only after the first largest paint ([#106](https://github.com/Solenasth/kobothewolf.com/issues/106)) ([77f05ee](https://github.com/Solenasth/kobothewolf.com/commit/77f05ee3616e91618bf65609e6897f3d2f173b87))
+
+
+### Docs
+
+* **design:** the editor loads after the first largest paint (rev. 40) ([cfa60c6](https://github.com/Solenasth/kobothewolf.com/commit/cfa60c69f3efc44c1efcb06bfee85f56a48a30c9)), closes [#103](https://github.com/Solenasth/kobothewolf.com/issues/103)
+* **design:** the viewer scale is set before the first paint (rev. 41) ([2409b18](https://github.com/Solenasth/kobothewolf.com/commit/2409b18dd03cc9bf3e11264cd173aa7514acdb7d)), closes [#107](https://github.com/Solenasth/kobothewolf.com/issues/107)
+
 ## [1.0.0](https://github.com/Solenasth/kobothewolf.com/compare/v0.9.1...v1.0.0) (2026-12-30)
 
 
